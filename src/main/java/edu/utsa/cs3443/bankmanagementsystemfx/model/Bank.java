@@ -4,16 +4,25 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-//Design Architectural Pattern we used in Bank is a ***Singleton***
-public class Bank {
+//Design Architectural Pattern we used in Bank is a ***Singleton*** => Creational Design Pattern
+//Final class: we cannot create objects from this class
+public final class Bank {
 
     //Data structures for storing all the members (ArrayList of members)
     //ArrayList of all Tellers
 
     ArrayList<Member> members; //Collection of Members (aggregation or composition)
     ArrayList<Teller> tellers; //Collection of Tellers (aggregation or composition)
+    private Teller currentTeller;
 
-    private static Bank bankInstance;
+    public void setCurrentTeller(Teller teller) {
+        this.currentTeller = teller;
+    }
+    public Teller getCurrentTeller() {
+        return this.currentTeller;
+    }
+
+    private static Bank bankInstance = new Bank();
 
     public Bank() {
         this.members = new ArrayList<>();
@@ -23,6 +32,7 @@ public class Bank {
     public static Bank getBankInstance() {
         if(bankInstance == null) {
             bankInstance = new Bank();  //This is the only place we call the constructor of Bank
+            bankInstance.loadMembersFromFile();
             bankInstance.loadTellersFromFile();
         }
         return bankInstance;
@@ -112,6 +122,14 @@ public class Bank {
                 member.getPhoneNumber() + "," + member.getPinCode() + "," + member.getBalance();
     }
 
+    public Teller findTeller(String username, String password) {
+        for(Teller teller : tellers) {
+            if(teller.getUsername().equalsIgnoreCase(username) && teller.getPassword().equalsIgnoreCase(password)) {
+                return teller;
+            }
+        }
+        return null;
+    }
 
     //TODO:  Adding a new member to the ArrayList members
 
