@@ -4,6 +4,7 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+//Design Architectural Pattern we used in Bank is a ***Singleton***
 public class Bank {
 
     //Data structures for storing all the members (ArrayList of members)
@@ -12,9 +13,19 @@ public class Bank {
     ArrayList<Member> members; //Collection of Members (aggregation or composition)
     ArrayList<Teller> tellers; //Collection of Tellers (aggregation or composition)
 
+    private static Bank bankInstance;
+
     public Bank() {
         this.members = new ArrayList<>();
         this.tellers = new ArrayList<>();
+    }
+
+    public static Bank getBankInstance() {
+        if(bankInstance == null) {
+            bankInstance = new Bank();  //This is the only place we call the constructor of Bank
+            bankInstance.loadTellersFromFile();
+        }
+        return bankInstance;
     }
 
     public void loadMembersFromFile() {

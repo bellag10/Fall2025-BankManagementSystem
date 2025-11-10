@@ -6,23 +6,28 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import java.io.IOException;
 
-public class HelloController {
+public class BankController {
 
-    private Bank myBank;
+    private Bank myBank = new Bank();
+    private Stage mainStage;
 
     @FXML
     private Label welcomeText;
 
+    //W are not calling the constructor of Bank from this file!!!
 
     private void initialize() {
-        myBank = new Bank();
-        myBank.loadMembersFromFile();
-        myBank.loadTellersFromFile();
+        myBank = Bank.getBankInstance();
         //Now I can access the two arrayLists inside the Bank object
+    }
+
+    public void setStage(Stage stage) {
+        this.mainStage = stage;
     }
 
     @FXML
@@ -39,19 +44,18 @@ public class HelloController {
         Scene scene = null;
         try {
             scene = new Scene(fxmlLoader.load(), 320, 240);
-            Stage stage = null;
-            stage.setTitle("All Bank members");
-            stage = new Stage();
-            stage.setScene(scene);
-            stage.show();
+            Stage newStage = new Stage();
+            //
+            newStage.initModality(Modality.WINDOW_MODAL);
+            newStage.initOwner(this.mainStage);
+            newStage.setTitle("All Bank members");
+            newStage.setScene(scene);
+            newStage.showAndWait();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
 
     }
 
-    public Bank getMyBank() {
-        return this.myBank;
-    }
 
 }
