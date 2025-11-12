@@ -19,11 +19,15 @@ public class BankController {
     @FXML
     private Label welcomeText;
 
-    //W are not calling the constructor of Bank from this file!!!
-
+    //We are not calling the constructor of Bank from this file!!!
+    //The initialized method can exist in any of te controller classes you create!
+    //As soon as the FXML loader, loads the controller of the FMXL file, then the initialized method
+    //will be called! NEVER forget to add @FXML for this method lol
+    @FXML
     private void initialize() {
         myBank = Bank.getBankInstance();
         //Now I can access the two arrayLists inside the Bank object
+        welcomeText.setText("Welcome back " + myBank.getCurrentTeller().getFirstName() + ".");
     }
 
     public void setStage(Stage stage) {

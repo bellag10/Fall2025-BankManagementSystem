@@ -22,7 +22,7 @@ public final class Bank {
         return this.currentTeller;
     }
 
-    private static Bank bankInstance = new Bank();
+    private static Bank bankInstance;
 
     public Bank() {
         this.members = new ArrayList<>();
